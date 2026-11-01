@@ -18,15 +18,15 @@ Multi-organization, multi-branch restaurant intelligence with an OCR supplier-in
 - Separate OCR verification and conversational RAG service paths, with SSE workflow events in the interface.
 - **108 automated tests at the documented delivery milestone.** Current scoped verification is recorded in the case study.
 
-### ATG — Mobile Operations Platform
+### ATG — Logistics & Workflow Operations Platform
 
-[Architecture & workflow case study](https://github.com/waelabokalam/production-systems-architecture/blob/main/case-studies/atg.md)
+[Read the ATG architecture case study: roles, snapshots and notification outbox](https://github.com/waelabokalam/production-systems-architecture/blob/main/case-studies/atg.md)
 
-Client-delivered logistics and freight workflows built around **Case → Milestone → Task**, with assignment, manager approval, correction/rework, private documents, and client-safe progress views.
+Client-delivered, **six-role TypeScript monorepo** spanning mobile and Administration web. Freight workflows use **Case → Milestone → Task**, immutable per-shipment template snapshots, dependency locks, private documents, review/correction history and Client-safe projections.
 
-- **Expo/React Native · TypeScript · Supabase/PostgreSQL**
+- **React Native / Expo SDK 52 · Expo Router · Expo Web · Cloudflare Pages · Supabase/PostgreSQL**
 - Documented delivery baseline: **54 RLS-protected tables · 30 migrations · 15 Edge Functions**.
-- **93/93 package tests at that milestone**; latest local package verification: **95 passed**.
+- **508 backend acceptance assertions passed**, separately from the **93/93 package/workflow test baseline**; latest local package verification: **95 passed**.
 
 ### Crave It — Bilingual Cloud-Kitchen & Subscription Operations
 
