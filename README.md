@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="https://waelabokalam.github.io/"><img src="https://img.shields.io/badge/▶_LIVE_CHAOS_CONSOLE-waelabokalam.github.io-fa4c17?style=for-the-badge" alt="Live Chaos Console" /></a>
-  <a href="https://waelabokalam.github.io/#lab-live"><img src="https://img.shields.io/badge/TRY_LIVE_VALIDATOR-AR_%2F_EN_OCR-171816?style=for-the-badge" alt="Try Live Validator" /></a>
+  <a href="https://github.com/waelabokalam/mcp-guard"><img src="https://img.shields.io/badge/📦_MCP--GUARD-ZERO--DEP_TS_LIB-38bdf8?style=for-the-badge" alt="mcp-guard Open Source Library" /></a>
+  <a href="https://waelabokalam.github.io/mcp-guard/"><img src="https://img.shields.io/badge/🧪_LIVE_WORKBENCH-TRY_MCP--GUARD-22c55e?style=for-the-badge" alt="Try mcp-guard Workbench" /></a>
   <a href="https://tqentech.com"><img src="https://img.shields.io/badge/TQEN-LIVE_PRODUCT-171816?style=for-the-badge" alt="TQEN" /></a>
   <a href="https://craveitsyria.com"><img src="https://img.shields.io/badge/CRAVE_IT-LIVE_PRODUCT-171816?style=for-the-badge" alt="Crave It" /></a>
   <a href="mailto:wael.bt2@gmail.com"><img src="https://img.shields.io/badge/CONTACT-wael.bt2@gmail.com-171816?style=for-the-badge" alt="Email" /></a>
@@ -44,6 +45,22 @@ Click any button below and hit **Submit new issue** — a live GitHub Action exe
 ### Interactive Engineering Dossier *(click any panel to inspect)*
 
 <details open>
+<summary><strong>📦 00 · <code>@waelabokalam/mcp-guard</code> — Zero-Dependency TypeScript Guardrails &amp; 500-Case Fuzz Suite</strong></summary>
+
+<br/>
+
+Reusable open-source TypeScript library + CLI + live browser workbench built for AI agent reliability in production:
+
+- **Idempotency Ledger (`IdempotencyLedger`):** Canonical SHA-256 JSON key hashing + in-flight Promise coalescing + TTL replay cache — **`300/300` duplicate side effects prevented** under concurrent retry storms.
+- **Bilingual OCR Math Gate (`verifyInvoiceLine`):** Normalizes Arabic-Indic (`٠-٩`), Persian (`۰-۹`), and Latin digits, catches silent digit drops (`200/200` fuzz cases caught, `0` false passes), and algebraically infers OCR correction hypotheses.
+- **Prompt-Injection &amp; HMAC Human Gate (`SettlementPolicyGuard`):** Blocks English/Arabic override directives, zero-width smuggling, and Unicode bidi Trojans (`150/150` blocked), requiring an operation-scoped HMAC-SHA256 human token to settle.
+- **Live Repo-Native Playground:** Paste your own Arabic/English invoice or injection attack via GitHub Issues — GitHub Actions runs the real TypeScript build against your payload and replies with the JSON trace in ~15s.
+
+**Inspect:** [GitHub Repo (`mcp-guard`)](https://github.com/waelabokalam/mcp-guard) · [Live Browser Workbench](https://waelabokalam.github.io/mcp-guard/) · [Test Your Own Payload via Issue](https://github.com/waelabokalam/mcp-guard/issues/new?title=eval%3Ainvoice&body=PAYLOAD%3A%20%D8%A8%D9%86%D8%AF%D9%88%D8%B1%D8%A9%20%D9%85%D8%B7%D8%A8%D8%AE%3A%20%D9%A2%20%D9%83%D8%AC%D9%85%20%C3%97%20%D9%A3%D9%AC%D9%A8%D9%A0%D9%A0%20%3D%20%D9%A4%D9%A5%D9%AC%D9%A6%D9%A0%D9%A0%20SYP)
+
+</details>
+
+<details>
 <summary><strong>⚡ 01 · AI Connect Reliability Lab — MCP Replay Recovery &amp; 720 Fault-Injected Runs</strong></summary>
 
 <br/>
@@ -108,6 +125,7 @@ Client-delivered TypeScript monorepo spanning mobile and admin web for freight a
 
 | Repository | Focus | Verified Signal |
 | :--- | :--- | :--- |
+| **[mcp-guard](https://github.com/waelabokalam/mcp-guard)** | Zero-dependency TypeScript library + CLI for MCP idempotency, Arabic/English OCR math gates &amp; HMAC prompt-injection firewalls | `500/500` adversarial fuzz cases (`0` false passes) · Live Issue Playground · [Browser Workbench](https://waelabokalam.github.io/mcp-guard/) |
 | **[waelabokalam.github.io](https://github.com/waelabokalam/waelabokalam.github.io)** | Live interactive Chaos Console, X-Ray blueprint mode, & client-side bilingual invoice validator | Pure static HTML/CSS/Canvas/JS · Zero external trackers · Live at [waelabokalam.github.io](https://waelabokalam.github.io/) |
 | **[ai-connect-reliability-lab](https://github.com/waelabokalam/ai-connect-reliability-lab)** | MCP tool-call idempotency, dropped-reply replay recovery, local Qwen3 evals | `720` scripted runs (`600` injected faults) · `0` duplicate executions |
 | **[production-systems-architecture](https://github.com/waelabokalam/production-systems-architecture)** | Architecture diagrams, verification logs & executable specs for TQEN, ATG, Crave It | `24 → 0` invoice benchmark · `54` RLS matrix · OTel trace logs |
