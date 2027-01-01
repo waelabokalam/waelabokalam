@@ -51,7 +51,7 @@
     <rect x="11" y="0" width="7" height="24" fill="#f5f5f0"/>
     <rect x="22" y="0" width="7" height="24" fill="#fa4c17"/>
   </g>
-  <text x="86" y="51" class="mono" font-size="12.5" fill="#a7a9a2" letter-spacing="0.05em">UTC+3 · ATTACKS SURVIVED: 0 · LAST: @waelabokalam</text>
+  <text x="86" y="51" class="mono" font-size="12.5" fill="#a7a9a2" letter-spacing="0.05em">UTC+3 · ATTACKS SURVIVED: 1 · LAST: @waelabokalam</text>
 
   <text x="38" y="114" class="sans" font-size="42" font-weight="700" fill="#f7f7f4" letter-spacing="-0.03em">Mhd Wael Abo Kalam<tspan fill="#fa4c17">.</tspan></text>
   <text x="38" y="148" class="sans" font-size="18" font-weight="500" fill="#c7c9c2">Applied AI &amp; Agent Reliability Engineer</text>
@@ -70,26 +70,29 @@
     <rect x="0" y="0" width="516" height="292" rx="14" fill="url(#screenBg)" stroke="#2b2d29" stroke-width="1.2"/>
     <rect x="1" y="1" width="514" height="290" rx="13" fill="url(#grid)"/>
 
-    <circle cx="22" cy="24" r="4.5" fill="#2ee57b" filter="url(#glowGreen)" class="led"/>
-    <text x="36" y="28" class="mono" font-size="10.5" font-weight="700" fill="#f5f5f0" letter-spacing="0.03em">NOMINAL · GUARDRAIL ARMED</text>
-    <rect x="378" y="13" width="122" height="22" rx="6" fill="#10291a" stroke="#266d42" stroke-width="1"/>
-    <text x="439" y="28" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#8cf2b5">0 DUP CALLS</text>
+    <circle cx="22" cy="24" r="4.5" fill="#fa4c17" filter="url(#glowOrange)" class="led"/>
+    <text x="36" y="28" class="mono" font-size="10.5" font-weight="700" fill="#f5f5f0" letter-spacing="0.03em">OCR DIGIT DROP CAUGHT · INVOICE ON HOLD</text>
+    <rect x="378" y="13" width="122" height="22" rx="6" fill="#2e1008" stroke="#fa4c17" stroke-width="1"/>
+    <text x="439" y="28" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffb49b">HOLD · MISMATCH</text>
     <line x1="14" y1="44" x2="502" y2="44" stroke="#232521" stroke-width="1"/>
 
     <rect x="0" y="45" width="46" height="175" fill="#fa4c17" fill-opacity="0.06" class="scanline"/>
 
     <line x1="94" y1="126" x2="180" y2="126" stroke="#3c3f38" stroke-width="2"/>
     <line x1="254" y1="126" x2="340" y2="126" stroke="#3c3f38" stroke-width="2"/>
-    <line x1="414" y1="126" x2="454" y2="126" stroke="#3c3f38" stroke-width="2"/>
+    
+    <line x1="414" y1="126" x2="454" y2="126" stroke="#fa4c17" stroke-opacity="0.35" stroke-width="2" class="dash"/>
+    <line x1="432" y1="100" x2="432" y2="152" stroke="#fa4c17" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="432" y="92" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#ff926e">HOLD</text>
 
-    <circle r="4.5" fill="#2ee57b" filter="url(#glowGreen)">
-      <animateMotion dur="3.0s" repeatCount="indefinite" path="M 60 126 L 468 126"/>
+    <circle r="4.5" fill="#fa4c17" filter="url(#glowOrange)">
+      <animateMotion dur="3.0s" repeatCount="indefinite" path="M 60 126 L 376 126 L 424 126"/>
     </circle>
 
     <g transform="translate(22, 108)">
-      <rect width="74" height="36" rx="8" fill="#171916" stroke="#4c4f47" stroke-width="1.4"/>
+      <rect width="74" height="36" rx="8" fill="#2a140d" stroke="#fa4c17" stroke-width="1.4"/>
       <text x="37" y="22" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f5f5f0">OCR</text>
-      <text x="37" y="51" text-anchor="middle" class="mono" font-size="9" fill="#8b8e86">AR / EN</text>
+      <text x="37" y="51" text-anchor="middle" class="mono" font-size="9" fill="#ff926e">AR / EN</text>
     </g>
     <g transform="translate(180, 108)">
       <rect width="74" height="36" rx="8" fill="#171916" stroke="#4c4f47" stroke-width="1.5"/>
@@ -97,20 +100,20 @@
       <text x="37" y="51" text-anchor="middle" class="mono" font-size="9" fill="#8b8e86">IDEMPOTENT</text>
     </g>
     <g transform="translate(340, 108)">
-      <rect width="74" height="36" rx="8" fill="#171916" stroke="#4c4f47" stroke-width="1.5"/>
+      <rect width="74" height="36" rx="8" fill="#2a140d" stroke="#fa4c17" stroke-width="1.5"/>
       <text x="37" y="22" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f5f5f0">GATE</text>
-      <text x="37" y="51" text-anchor="middle" class="mono" font-size="9" fill="#8b8e86">CODE &gt; LLM</text>
+      <text x="37" y="51" text-anchor="middle" class="mono" font-size="9" fill="#ff926e">CODE &gt; LLM</text>
     </g>
     <g transform="translate(454, 108)">
-      <rect width="48" height="36" rx="8" fill="#171916" stroke="#2ee57b" stroke-width="1.3"/>
-      <text x="24" y="22" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#8cf2b5">OK</text>
+      <rect width="48" height="36" rx="8" fill="#171916" stroke="#555850" stroke-width="1.3"/>
+      <text x="24" y="22" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#8b8e86">WAIT</text>
       <text x="24" y="51" text-anchor="middle" class="mono" font-size="9" fill="#8b8e86">HUMAN</text>
     </g>
 
-    <path d="M 18 198 L 80 198 L 110 194 L 140 201 L 200 198 L 260 195 L 300 201 L 370 198 L 430 196 L 498 198" fill="none" stroke="#2ee57b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="wave"/>
+    <path d="M 18 198 L 58 198 L 86 190 L 114 205 L 154 184 L 184 208 L 222 174 L 254 210 L 292 176 L 328 208 L 368 186 L 414 202 L 498 198" fill="none" stroke="#fa4c17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="wave"/>
 
     <rect x="14" y="222" width="488" height="56" rx="8" fill="#090a09" stroke="#242622" stroke-width="1"/>
-    <text x="24" y="242" class="mono" font-size="10" fill="#5be394">[0.2ms] ocr.normalize -&gt; 12 x 3,800 = 45,600 SYP · arithmetic OK</text>
-    <text x="24" y="262" class="mono" font-size="10" fill="#5be394">[0.5ms] settlement.gate -&gt; READY (awaiting human reviewer sign-off)</text>
+    <text x="24" y="242" class="mono" font-size="10" fill="#ff855c">[0.2ms] gate.verify -&gt; 2 x 3,800 = 7,600 != 45,600 (AR OCR)</text>
+    <text x="24" y="262" class="mono" font-size="10" fill="#ffc456">[0.5ms] settlement.gate -&gt; ERR_LINE_TOTAL_MISMATCH · hyp qty=12 · ON HOLD</text>
   </g>
 </svg>

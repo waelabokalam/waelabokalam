@@ -1,13 +1,21 @@
 {
-  "active_mode": "clean",
+  "active_mode": "corrupt-digit",
   "stats": {
-    "attacks_survived": 0,
+    "attacks_survived": 1,
     "dup_tool_calls": 0,
     "bad_invoices_passed": 0
   },
   "last_actor": "waelabokalam",
-  "last_updated_utc": "2027-01-01 18:19 UTC",
+  "last_updated_utc": "2027-01-01 18:21 UTC",
   "history": [
+    {
+      "actor": "waelabokalam",
+      "mode": "corrupt-digit",
+      "fault_label": "Corrupt Arabic OCR Digit",
+      "verdict": "CAUGHT \u00b7 ERR_LINE_TOTAL_MISMATCH",
+      "latency_ms": 0.2,
+      "timestamp_utc": "2027-01-01 18:21 UTC"
+    },
     {
       "actor": "waelabokalam",
       "mode": "clean",

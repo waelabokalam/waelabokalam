@@ -27,10 +27,11 @@ Click any button below and hit **Submit new issue** — a live GitHub Action exe
   <a href="https://github.com/waelabokalam/waelabokalam/issues/new?title=chaos%3Areset&body=Click+%2A%2ASubmit+new+issue%2A%2A+to+fire+%60reset%60+live+into+Wael%27s+GitHub+profile+README%21%0A%0AResets+the+live+oscilloscope+banner+back+to+clean+nominal+state.%0A%0A%2A%28A+GitHub+Action+will+execute+the+deterministic+Python+guardrail%2C+re-render+the+live+SVG+banner+above%2C+log+your+%60%40username%60+in+the+telemetry+table%2C+reply+with+the+trace%2C+and+auto-close+this+issue+in+~15+seconds.%29%2A"><img src="https://img.shields.io/badge/🟢_RESET_CLEAN-NOMINAL-266d42?style=for-the-badge" alt="Reset Clean" /></a>
 </p>
 
-> **Live Status:** `NOMINAL · GUARDRAIL ARMED` · **Attacks Survived:** `0` · **Duplicate Tool Writes:** `0` · **Bad Invoices Passed:** `0`
+> **Live Status:** `OCR DIGIT DROP CAUGHT · INVOICE ON HOLD` · **Attacks Survived:** `1` · **Duplicate Tool Writes:** `0` · **Bad Invoices Passed:** `0`
 
 | Attacker | Fault Fired | Guardrail Verdict | Latency | UTC Time |
 | :--- | :--- | :--- | :---: | :--- |
+| `@waelabokalam` | `Corrupt Arabic OCR Digit` | **CAUGHT · ERR_LINE_TOTAL_MISMATCH** | `0.2ms` | `2027-01-01 18:21 UTC` |
 | `@waelabokalam` | `Reset Pipeline` | **NOMINAL · READY (HUMAN GATE)** | `0.2ms` | `2027-01-01 18:19 UTC` |
 <!-- CHAOS_PANEL:END -->
 
