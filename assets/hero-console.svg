@@ -136,6 +136,6 @@
     <!-- Live Terminal Footer -->
     <rect x="14" y="222" width="488" height="56" rx="8" fill="#090a09" stroke="#242622" stroke-width="1"/>
     <text x="24" y="242" class="mono" font-size="10.5" fill="#ffc456">[1.1ms] net.reply_lost -&gt; replay matched op_8841 · tool_exec=0</text>
-    <text x="24" y="262" class="mono" font-size="10.5" fill="#5be394">[1.4ms] gate.verify -&gt; ٢ × ٣٬٨٠٠ ≠ ٤٥٬٦٠٠ caught · ON HOLD</text>
+    <text x="24" y="262" class="mono" font-size="10.5" fill="#5be394">[1.4ms] gate.verify -&gt; 2 x 3,800 != 45,600 (AR OCR) · ON HOLD</text>
   </g>
 </svg>
