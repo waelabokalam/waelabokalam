@@ -1,62 +1,107 @@
-# Mhd Wael Abo Kalam
+<p align="center">
+  <a href="https://waelabokalam.github.io/" title="Launch Live Chaos Console & Interactive Portfolio">
+    <img src="./assets/hero-console.svg" alt="Mhd Wael Abo Kalam — Applied AI & Agent Reliability Engineer" width="100%" />
+  </a>
+</p>
 
-**Applied AI & Agent Reliability Engineer building and shipping AI agents, operational SaaS, and bilingual (AR/EN) customer products.**
+<p align="center">
+  <a href="https://waelabokalam.github.io/"><img src="https://img.shields.io/badge/▶_LIVE_CHAOS_CONSOLE-waelabokalam.github.io-fa4c17?style=for-the-badge" alt="Live Chaos Console" /></a>
+  <a href="https://waelabokalam.github.io/#lab-live"><img src="https://img.shields.io/badge/TRY_LIVE_VALIDATOR-AR_%2F_EN_OCR-171816?style=for-the-badge" alt="Try Live Validator" /></a>
+  <a href="https://tqentech.com"><img src="https://img.shields.io/badge/TQEN-LIVE_PRODUCT-171816?style=for-the-badge" alt="TQEN" /></a>
+  <a href="https://craveitsyria.com"><img src="https://img.shields.io/badge/CRAVE_IT-LIVE_PRODUCT-171816?style=for-the-badge" alt="Crave It" /></a>
+  <a href="mailto:wael.bt2@gmail.com"><img src="https://img.shields.io/badge/CONTACT-wael.bt2@gmail.com-171816?style=for-the-badge" alt="Email" /></a>
+</p>
 
-I take products from the data model and API to the interface, tests, and deployment. My strongest work combines probabilistic AI with deterministic business rules, idempotent tool recovery, explicit permissions, and human review.
+---
 
-**[Interactive Portfolio & Live Labs](https://waelabokalam.github.io/)** · [TQEN](https://tqentech.com) · [Crave It](https://craveitsyria.com) · [Architecture & Case Studies](https://github.com/waelabokalam/production-systems-architecture) · [Email](mailto:wael.bt2@gmail.com)
+<p align="center">
+  <img src="./assets/fault-boundary.svg" alt="Probabilistic Layer -> Deterministic Guardrail -> Verified Production State" width="100%" />
+</p>
 
-## Shipped systems
+### Interactive Engineering Dossier *(click any panel to inspect)*
 
-### TQEN — Restaurant Intelligence & Public AI Agent SaaS
+<details open>
+<summary><strong>⚡ 01 · AI Connect Reliability Lab — MCP Replay Recovery &amp; 720 Fault-Injected Runs</strong></summary>
 
-[Live product](https://tqentech.com) · [Interactive invoice lab](https://waelabokalam.github.io/#lab-invoices) · [Architecture walkthrough](https://github.com/waelabokalam/production-systems-architecture/blob/main/case-studies/tqen.md)
+<br/>
 
-Multi-organization, multi-branch restaurant intelligence with an OCR supplier-invoice pipeline, editable verification drafts, deterministic supplier/item matching, approval queues, audit trails, and conversational AI agents.
+What happens when an AI agent calls an MCP tool, validation commits, and the network reply drops? Most agents re-run the tool and double-write.
 
-- **Next.js · TypeScript · FastAPI · PostgreSQL/Supabase · Haystack · Qdrant**
-- Deterministic validation reduced bad OCR invoice passes from **24 → 0** across 40 synthetic Arabic/English extracts.
-- Separate OCR verification and conversational RAG service paths, with SSE workflow events in the interface.
-- **108 automated tests at the documented delivery milestone.** Current scoped verification is recorded in the case study.
+- **Idempotent replay ledger:** Stores tool outputs per logical run so retries recover with **`0` duplicate tool executions** and **`2` cache hits**.
+- **Real local inference vs. scripted chaos:** `7/7` local `Qwen3-1.7B` runs produced schema-valid JSON, but only `3/7` passed evidence verification — proving **valid JSON is not reliability**.
+- **Scale check:** `720` scripted scenario runs (`600` injected faults: disconnects, lost responses, rate limits, invalid JSON, MCP timeouts).
 
-### ATG — Logistics & Workflow Operations Platform
+**Inspect:** [GitHub Repo](https://github.com/waelabokalam/ai-connect-reliability-lab) · [Live Chaos Console](https://waelabokalam.github.io/) · [Local Qwen Results](https://github.com/waelabokalam/ai-connect-reliability-lab/blob/main/docs/LOCAL.md)
 
-[Interactive workflow](https://waelabokalam.github.io/#atg) · [Architecture case study: roles, snapshots and notification outbox](https://github.com/waelabokalam/production-systems-architecture/blob/main/case-studies/atg.md)
+</details>
 
-Client-delivered, **six-role TypeScript monorepo** spanning mobile and Administration web. Freight workflows use **Case → Milestone → Task**, immutable per-shipment template snapshots, dependency locks, private documents, review/correction history and Client-safe projections.
+<details>
+<summary><strong>🧾 02 · TQEN — Bilingual (AR/EN) Restaurant Intelligence &amp; OCR Guardrails (24 → 0 Bad Passes)</strong></summary>
 
-- **React Native / Expo SDK 52 · Expo Router · Expo Web · Cloudflare Pages · Supabase/PostgreSQL**
-- Documented delivery baseline: **54 RLS-protected tables · 30 migrations · 15 Edge Functions**.
-- **508 backend acceptance assertions passed**, separately from the **93/93 package/workflow test baseline**; latest local package verification: **95 passed**.
+<br/>
 
-### Crave It — Bilingual Cloud-Kitchen & Subscription Operations
+```text
+RAW ARABIC OCR:   بندورة مطبخ: ٢ كجم × ٣٬٨٠٠ = ٤٥٬٦٠٠ SYP
+NAIVE CHECK:      Subtotal matches stated total -> READY (SILENT ERROR!)
+TQEN VALIDATOR:   2 × 3,800 = 7,600 != 45,600 -> HOLD [ERR_LINE_TOTAL_MISMATCH]
+                  Hypothesis: missing leading digit (qty = 12) -> routed to human review
+```
 
-[Live product](https://craveitsyria.com) · [Interactive meal-plan flow](https://waelabokalam.github.io/#crave) · [Architecture walkthrough](https://github.com/waelabokalam/production-systems-architecture/blob/main/case-studies/crave-it.md)
+- **Stack:** `Next.js` · `TypeScript` · `FastAPI` · `PostgreSQL / Supabase (RLS)` · `Haystack` · `Qdrant` · `PaddleOCR`
+- **Benchmark:** Cut incorrect invoice passes from **`24 → 0`** across 40 synthetic Arabic/English extracts while keeping `16/16` clean cases passing (`108` automated tests at delivery milestone).
 
-Independently shipped English/Arabic meal planning, ordering, subscriptions, and kitchen operations. The operational workflow connects approved requests and scheduled meals to preparation, dispatch, and delivery tracking.
+**Inspect:** [Live Product (`tqentech.com`)](https://tqentech.com) · [Test Your Own Invoice Live](https://waelabokalam.github.io/#lab-live) · [Architecture Case Study](https://github.com/waelabokalam/production-systems-architecture/blob/main/case-studies/tqen.md)
 
-- **React · TypeScript · Supabase · RLS · Cloudflare Workers**
-- Owner and kitchen permissions, Arabic RTL and translation parity, localized ordering, and explicit kitchen states.
+</details>
 
-Commercial implementations stay private. The public [showcase](https://github.com/waelabokalam/production-systems-architecture) and [interactive portfolio](https://waelabokalam.github.io/) contain architecture diagrams, live browser validators, design decisions, synthetic boundary examples, and dated verification summaries.
+<details>
+<summary><strong>🚢 03 · ATG Logistics — 6-Role Freight Platform (54 RLS Tables · 508 Backend Assertions)</strong></summary>
 
-## Public code to inspect
+<br/>
 
-| Project | Engineering focus | Evidence |
-|---|---|---|
-| [AI Connect Reliability Lab](https://github.com/waelabokalam/ai-connect-reliability-lab) | MCP tool-call idempotency, dropped-response replay recovery, local Qwen3-1.7B evals, and deterministic invoice guardrails (TypeScript) | **720 scripted scenario runs (600 injected faults)** · **0 duplicate tool executions** on replay recovery · 7 recorded local Qwen runs (7/7 valid JSON, 3/7 evidence-verified). |
-| [Production Systems Architecture](https://github.com/waelabokalam/production-systems-architecture) | Sanitized architecture diagrams, executable specs, and verification logs for TQEN, ATG, and Crave It | Reproducible **24 → 0** invoice validation benchmark, OTel trace logs, and RLS access matrices. |
-| [ClinicalBridge](https://github.com/waelabokalam/clinicalbridge) | Four specialist agents plus an orchestrator; LangChain, Gemini and ChromaDB RAG; critical-alert bypass and OpenTelemetry tracing | **5/5 gold scenarios, 15/15 failure-mode checks**, including manual review; 8 offline tracing/stress checks and a documented schema bug-fix iteration. Academic prototype using synthetic records. |
-| [FitCircle Booking Assistant](https://github.com/waelabokalam/fitcircle-booking-assistant) | Bilingual Arabic/English booking extraction separated from deterministic 7-day slot availability (TypeScript) | Deterministic slot resolution, local credential-free test mode, and documented live-model results. |
-| [Fraud MLOps](https://github.com/waelabokalam/fraud-mlops) | Stratified evaluation, training-only SMOTE, Random Forest, FastAPI, MLflow, Docker and CI/CD | **91.18% recall · 83.78% precision · 87.32% F1** on the project's held-out evaluation dataset. |
+Client-delivered TypeScript monorepo spanning mobile and admin web for freight and customs clearance workflows (**Case → Milestone → Task**):
 
-## How I work
+- **Immutable workflow snapshots:** Editing a template updates future shipments without corrupting active shipments in transit.
+- **Database-enforced boundaries:** **`54` PostgreSQL RLS-protected tables**, **`30` migrations**, and **`15` Edge Functions** keep internal staff drafts and requests strictly invisible to client projections.
+- **Verification:** **`508`** backend acceptance assertions passed + **`95`** local package/workflow tests passing.
 
-- Build a complete vertical slice, including authorization and failure handling.
-- Keep model output separate from permission, matching, and approval decisions.
-- Make behavior inspectable through tests, traces/events, and concise technical documentation.
-- Use AI coding tools with explicit scope, code review, and regression evidence.
+**Inspect:** [Interactive Shipment Handoff](https://waelabokalam.github.io/#atg) · [ATG Architecture & Role Matrix](https://github.com/waelabokalam/production-systems-architecture/blob/main/case-studies/atg.md)
 
-**Core stack:** Python, TypeScript, JavaScript, Next.js, React, React Native/Expo, FastAPI, PostgreSQL, Supabase (RLS), Haystack, Qdrant, LangChain, MCP, Docker, MLflow, and GitHub Actions.
+</details>
 
-B.Sc. Artificial Intelligence Engineering, Bahçeşehir University, 2026. UTC+3 with EU/UK/Gulf workday overlap for remote contracts; open to remote roles and UAE/Qatar relocation.
+<details>
+<summary><strong>🍽️ 04 · Crave It &amp; ClinicalBridge — Bilingual Ops + Multi-Agent RAG</strong></summary>
+
+<br/>
+
+- **[Crave It (`craveitsyria.com`)](https://craveitsyria.com):** Independently shipped English/Arabic RTL cloud-kitchen ordering, subscriptions, and per-day kitchen dispatch board (`React` · `TypeScript` · `Supabase RLS` · `Cloudflare Workers`). → [Run Interactive Meal Plan](https://waelabokalam.github.io/#crave)
+- **[ClinicalBridge](https://github.com/waelabokalam/clinicalbridge):** 4 specialist agents + orchestrator (`LangChain` · `Gemini` · `ChromaDB` · `OpenTelemetry`) with deterministic critical-alert bypass — **`5/5` gold scenarios, `15/15` failure-mode checks, `8/8` offline trace tests**. → [Break the Pipeline Live](https://waelabokalam.github.io/#clinicalbridge)
+
+</details>
+
+---
+
+### Public Repositories to Inspect
+
+| Repository | Focus | Verified Signal |
+| :--- | :--- | :--- |
+| **[waelabokalam.github.io](https://github.com/waelabokalam/waelabokalam.github.io)** | Live interactive Chaos Console, X-Ray blueprint mode, & client-side bilingual invoice validator | Pure static HTML/CSS/Canvas/JS · Zero external trackers · Live at [waelabokalam.github.io](https://waelabokalam.github.io/) |
+| **[ai-connect-reliability-lab](https://github.com/waelabokalam/ai-connect-reliability-lab)** | MCP tool-call idempotency, dropped-reply replay recovery, local Qwen3 evals | `720` scripted runs (`600` injected faults) · `0` duplicate executions |
+| **[production-systems-architecture](https://github.com/waelabokalam/production-systems-architecture)** | Architecture diagrams, verification logs & executable specs for TQEN, ATG, Crave It | `24 → 0` invoice benchmark · `54` RLS matrix · OTel trace logs |
+| **[clinicalbridge](https://github.com/waelabokalam/clinicalbridge)** | 4-agent clinical context RAG + deterministic critical-alert bypass | `5/5` gold · `15/15` failure checks · `8/8` trace checks |
+| **[fitcircle-booking-assistant](https://github.com/waelabokalam/fitcircle-booking-assistant)** | Bilingual AR/EN booking extraction decoupled from deterministic 7-day slot rules | Credential-free local test mode + live-model results |
+| **[fraud-mlops](https://github.com/waelabokalam/fraud-mlops)** | Imbalanced classification (SMOTE + Random Forest), MLflow, FastAPI, Docker, CI/CD | `91.18%` recall · `83.78%` precision · `87.32%` F1 |
+
+---
+
+<details>
+<summary><strong>🛠️ Core Stack &amp; Availability (UTC+3 · Remote EU/UK/Gulf &amp; Relocation)</strong></summary>
+
+<br/>
+
+- **Languages & Frameworks:** `TypeScript` · `Python` · `Next.js` · `React` · `React Native (Expo)` · `FastAPI` · `Node.js`
+- **AI & Reliability:** `MCP` · `LangChain` · `Haystack` · `Qdrant` · `ChromaDB` · `PaddleOCR` · `OpenTelemetry` · `MLflow`
+- **Data & Infra:** `PostgreSQL (RLS)` · `Supabase` · `Docker` · `Cloudflare Workers / Pages` · `GitHub Actions`
+- **Background:** B.Sc. Artificial Intelligence Engineering, Bahçeşehir University (2026) · Fluent English & Native Arabic · UTC+3 with full EU/UK/Gulf workday overlap · Open to remote AI/Full-Stack roles and UAE/Qatar relocation.
+
+</details>
