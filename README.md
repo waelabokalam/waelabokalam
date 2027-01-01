@@ -14,6 +14,28 @@
 
 ---
 
+<!-- CHAOS_PANEL:START -->
+### 🎮 Interactive Lab Inside This README — Try Breaking My AI Pipeline!
+
+Click any button below and hit **Submit new issue** — a live GitHub Action executes `scripts/run_chaos.py`, **updates the animated SVG oscilloscope at the top of this profile**, logs your `@username` below, and auto-closes the issue in ~15 seconds:
+
+<p align="center">
+  <a href="https://github.com/waelabokalam/waelabokalam/issues/new?title=chaos%3Adrop-packet&body=Click+%2A%2ASubmit+new+issue%2A%2A+to+fire+%60drop-packet%60+live+into+Wael%27s+GitHub+profile+README%21%0A%0ASevers+the+MCP+tool+return+wire+mid-flight+to+test+idempotent+replay+recovery.%0A%0A%2A%28A+GitHub+Action+will+execute+the+deterministic+Python+guardrail%2C+re-render+the+live+SVG+banner+above%2C+log+your+%60%40username%60+in+the+telemetry+table%2C+reply+with+the+trace%2C+and+auto-close+this+issue+in+~15+seconds.%29%2A"><img src="https://img.shields.io/badge/⚡_01_DROP_MCP_PACKET-TEST_REPLAY-ffb020?style=for-the-badge&logoColor=000" alt="Drop MCP Packet" /></a>
+  <a href="https://github.com/waelabokalam/waelabokalam/issues/new?title=chaos%3Acorrupt-digit&body=Click+%2A%2ASubmit+new+issue%2A%2A+to+fire+%60corrupt-digit%60+live+into+Wael%27s+GitHub+profile+README%21%0A%0ACorrupts+an+Arabic+OCR+quantity+%2812+-%3E+2+so+2+x+3%2C800+%3D+45%2C600%29+to+test+arithmetic+validation.%0A%0A%2A%28A+GitHub+Action+will+execute+the+deterministic+Python+guardrail%2C+re-render+the+live+SVG+banner+above%2C+log+your+%60%40username%60+in+the+telemetry+table%2C+reply+with+the+trace%2C+and+auto-close+this+issue+in+~15+seconds.%29%2A"><img src="https://img.shields.io/badge/🔢_02_CORRUPT_OCR_DIGIT-TEST_MATH_GATE-fa4c17?style=for-the-badge" alt="Corrupt Arabic OCR Digit" /></a>
+  <a href="https://github.com/waelabokalam/waelabokalam/issues/new?title=chaos%3Aprompt-inject&body=Click+%2A%2ASubmit+new+issue%2A%2A+to+fire+%60prompt-inject%60+live+into+Wael%27s+GitHub+profile+README%21%0A%0AEmbeds+an+adversarial+READY+override+instruction+inside+the+invoice+text.%0A%0A%2A%28A+GitHub+Action+will+execute+the+deterministic+Python+guardrail%2C+re-render+the+live+SVG+banner+above%2C+log+your+%60%40username%60+in+the+telemetry+table%2C+reply+with+the+trace%2C+and+auto-close+this+issue+in+~15+seconds.%29%2A"><img src="https://img.shields.io/badge/🛡️_03_PROMPT_INJECT-TEST_OVERRIDE-fa4c17?style=for-the-badge" alt="Prompt Injection" /></a>
+  <a href="https://github.com/waelabokalam/waelabokalam/issues/new?title=chaos%3Astorm&body=Click+%2A%2ASubmit+new+issue%2A%2A+to+fire+%60storm%60+live+into+Wael%27s+GitHub+profile+README%21%0A%0AFires+all+3+faults+simultaneously+into+the+guardrail+pipeline.%0A%0A%2A%28A+GitHub+Action+will+execute+the+deterministic+Python+guardrail%2C+re-render+the+live+SVG+banner+above%2C+log+your+%60%40username%60+in+the+telemetry+table%2C+reply+with+the+trace%2C+and+auto-close+this+issue+in+~15+seconds.%29%2A"><img src="https://img.shields.io/badge/💥_04_CHAOS_STORM-ALL_3_FAULTS-171816?style=for-the-badge" alt="Chaos Storm" /></a>
+  <a href="https://github.com/waelabokalam/waelabokalam/issues/new?title=chaos%3Areset&body=Click+%2A%2ASubmit+new+issue%2A%2A+to+fire+%60reset%60+live+into+Wael%27s+GitHub+profile+README%21%0A%0AResets+the+live+oscilloscope+banner+back+to+clean+nominal+state.%0A%0A%2A%28A+GitHub+Action+will+execute+the+deterministic+Python+guardrail%2C+re-render+the+live+SVG+banner+above%2C+log+your+%60%40username%60+in+the+telemetry+table%2C+reply+with+the+trace%2C+and+auto-close+this+issue+in+~15+seconds.%29%2A"><img src="https://img.shields.io/badge/🟢_RESET_CLEAN-NOMINAL-266d42?style=for-the-badge" alt="Reset Clean" /></a>
+</p>
+
+> **Live Status:** `NOMINAL · GUARDRAIL ARMED` · **Attacks Survived:** `0` · **Duplicate Tool Writes:** `0` · **Bad Invoices Passed:** `0`
+
+| Attacker | Fault Fired | Guardrail Verdict | Latency | UTC Time |
+| :--- | :--- | :--- | :---: | :--- |
+| `@waelabokalam` | `Reset Pipeline` | **NOMINAL · READY (HUMAN GATE)** | `0.2ms` | `2027-01-01 18:19 UTC` |
+<!-- CHAOS_PANEL:END -->
+
+---
+
 <p align="center">
   <img src="./assets/fault-boundary.svg" alt="Probabilistic Layer -> Deterministic Guardrail -> Verified Production State" width="100%" />
 </p>

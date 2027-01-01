@@ -1,0 +1,55 @@
+name: Interactive README Chaos Console
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "Chaos command (drop-packet, corrupt-digit, prompt-inject, storm, reset)"
+        required: true
+        default: "drop-packet"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: chaos-readme
+  cancel-in-progress: false
+
+jobs:
+  run-chaos:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'chaos:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Run deterministic chaos engine
+        env:
+          ISSUE_TITLE: ${{ github.event_name == 'issues' && github.event.issue.title || format('chaos:{0}', inputs.command) }}
+          ISSUE_ACTOR: ${{ github.event_name == 'issues' && github.event.issue.user.login || github.actor }}
+        run: python3 scripts/run_chaos.py
+
+      - name: Commit updated SVG banner, state, and README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/chaos_state.json assets/hero-console.svg README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(chaos): update live README console state"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Reply to issue with trace and close cleanly
+        if: github.event_name == 'issues' && hashFiles('.chaos_reply.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file .chaos_reply.md
+          gh issue close "$ISSUE_NUMBER" --reason completed

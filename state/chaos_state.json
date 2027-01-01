@@ -1,0 +1,20 @@
+{
+  "active_mode": "clean",
+  "stats": {
+    "attacks_survived": 0,
+    "dup_tool_calls": 0,
+    "bad_invoices_passed": 0
+  },
+  "last_actor": "waelabokalam",
+  "last_updated_utc": "2027-01-01 18:19 UTC",
+  "history": [
+    {
+      "actor": "waelabokalam",
+      "mode": "clean",
+      "fault_label": "Reset Pipeline",
+      "verdict": "NOMINAL \u00b7 READY (HUMAN GATE)",
+      "latency_ms": 0.2,
+      "timestamp_utc": "2027-01-01 18:19 UTC"
+    }
+  ]
+}
